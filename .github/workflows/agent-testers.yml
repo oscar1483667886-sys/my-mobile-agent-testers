@@ -134,7 +134,10 @@ jobs:
       app_commit: ${{ steps.app_source.outputs.commit || github.sha }}
       apk_sha256: ${{ steps.built.outputs.apk_sha256 }}
     steps:
+      # lfs: true: a prebuilt APK committed with Git LFS (like apks/my-app.apk)
+      # is only a pointer otherwise, and the agent install fails on the pointer
       - uses: actions/checkout@v4
+        with: { lfs: true }
       - uses: actions/checkout@v4
         id: app_source
         if: inputs.source_repo != ''
